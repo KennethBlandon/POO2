@@ -1,4 +1,4 @@
-package modelos;
+package ni.edu.uam.API_EXAMEN.modelos;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -15,7 +15,7 @@ public class Libro {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_libro")
-    private String idLibro;
+    private Long idLibro;
     @Column(name = "titulo_libro")
     private String tituloLibro;
     @ManyToOne

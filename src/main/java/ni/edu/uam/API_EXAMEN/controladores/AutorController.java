@@ -1,8 +1,8 @@
-package controladores;
+package ni.edu.uam.API_EXAMEN.controladores;
 
-import modelos.Autor;
+import ni.edu.uam.API_EXAMEN.modelos.Autor;
 import org.springframework.web.bind.annotation.*;
-import servicios.AutorService;
+import ni.edu.uam.API_EXAMEN.servicios.AutorService;
 
 import java.util.List;
 
@@ -26,11 +26,14 @@ public class AutorController {
     public Autor saveAutor(@RequestBody Autor autor){
         return autorService.saveAutor(autor);
     }
+
     @PutMapping("/{id}")
     public Autor updateAutor(@PathVariable Long id,@RequestBody Autor autor){
-        autor.setIdAutor(id);
-        return  autorService.saveAutor(autor);
+        return autorService.updateAutor(id, autor);
     }
+
+
+
     @DeleteMapping("/{id}")
     public void deleteAutor(@PathVariable Long id){
         autorService.deleteAutor(id);

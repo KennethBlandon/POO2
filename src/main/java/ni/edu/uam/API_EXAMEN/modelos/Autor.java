@@ -1,4 +1,4 @@
-package modelos;
+package ni.edu.uam.API_EXAMEN.modelos;
 
 
 import jakarta.persistence.*;
@@ -15,11 +15,11 @@ public class Autor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_autores")
-    private Long IdAutor;
+    private Long idAutor;
     @Column(name="nombre_autor",length=60,nullable = false)
-    private String Nombre;
+    private String nombre;
     @Column(name = "apellido_autor",length=60,nullable = false)
-    private String Apellido;
+    private String apellido;
     @Column(name = "edad_autor",nullable = false)
-    private int edad;
+    private Integer edad;
 }

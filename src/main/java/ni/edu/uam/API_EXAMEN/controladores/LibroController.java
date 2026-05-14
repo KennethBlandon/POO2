@@ -1,13 +1,13 @@
-package controladores;
+package ni.edu.uam.API_EXAMEN.controladores;
 
-import modelos.Libro;
-import servicios.LibroService;
+import ni.edu.uam.API_EXAMEN.modelos.Libro;
+import ni.edu.uam.API_EXAMEN.servicios.LibroService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/libros")
+@RequestMapping("/api/libro")
 public class LibroController {
 
     private final LibroService libroService;
@@ -39,4 +39,13 @@ public class LibroController {
     public void deleteLibro(@PathVariable Long id) {
         libroService.deleteLibro(id);
     }
+    // Actualizar libro por ID
+    @PutMapping("/{id}")
+    public Libro updateLibro(@PathVariable Long id, @RequestBody Libro libro) {
+        return libroService.updateLibro(id, libro);
+    }
+
+
+
+
 }
